@@ -1,0 +1,8 @@
+#!/bin/zsh
+
+temp_bin=$(mktemp) || {
+    echo "error: Failed to create temporary file" >&2
+    exit 1
+}
+trap "rm $temp_bin" EXIT
+clang++ --std=c++23 -O0 -Wall "$1" -o "$temp_bin" && "$temp_bin"
